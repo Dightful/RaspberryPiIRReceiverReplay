@@ -1,4 +1,4 @@
-# IR Remote LED Lab
+# IR Remote LED
 
 Raspberry Pi B+ embedded project written in C. The GPIO adapter uses Linux GPIO character devices. Defaults are red BCM23, green BCM24, IR input BCM22 and IR transmitter PWM BCM18 through the Linux LIRC driver.
 
