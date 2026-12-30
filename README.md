@@ -1,12 +1,12 @@
 # Raspberry Pi IR Receiver and LED Replay
 
-A small C and electronics project that connects a Raspberry Pi to an infrared remote control. The Pi receives a button press through a demodulating IR receiver, records the timing envelope, and plays that timing back on a visible red LED. A green LED gives a short indication when IR activity is detected.
+A small C and electronics project that connects a Raspberry Pi to an infrared remote control. The Pi receives a button press through an infrared receiver, records the timing, and then plays that timing back on a visible red LED. A green LED gives a short indication when IR activity is detected.
 
-This project demonstrates low-level C, Linux GPIO event handling, timing and file I/O, basic transistor switching, hardware/software integration, Git branching and pull requests, and Jenkins continuous integration.
+This project demonstrates low-level C, Linux GPIO device drivers, timing and file I/O, basic transistor switching, hardware/software integration, Git branching, pull requests and merging, and Jenkins continuous integration.
 
 ## What it does
 
-1. The TSOP4438 receiver detects the modulated IR light from a remote and produces a digital output on GPIO22.
+1. The TSOP4438 receiver detects the IR light from a remote and produces a digital output on GPIO22.
 2. `monitor` watches both edges of that output. When activity arrives, the green LED turns on for one second.
 3. `capture` records durations between receiver edges in microseconds. Each record is marked `M` for an active IR mark or `S` for a space.
 4. `replay` reads those records and switches the transistor-driven red LED on for marks and off for spaces.
