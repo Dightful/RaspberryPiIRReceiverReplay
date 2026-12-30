@@ -11,7 +11,7 @@ int gpio_output_write(void *, led_state_t);
 void gpio_output_close(gpio_output_t *);
 /* Claim an input line and request rising and falling edge events. */
 int gpio_input_open(gpio_input_t *, const char *, unsigned);
-/* Wait up to timeout_ms for one receiver edge; returns 1, 0, or -1. */
-int gpio_input_wait(gpio_input_t *, int timeout_ms);
+/* Return timestamp and active-low state for a receiver edge. */
+int gpio_input_wait(gpio_input_t *, edge_t *, int timeout_ms);
 void gpio_input_close(gpio_input_t *);
 #endif

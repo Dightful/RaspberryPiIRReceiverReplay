@@ -51,12 +51,15 @@ int gpio_input_open(gpio_input_t *g, const char *chip, unsigned pin) {
     g->fd = request.fd; return 0;
 }
 /* Poll for a receiver edge and consume the kernel event if present. */
-int gpio_input_wait(gpio_input_t *g, int timeout_ms) {
+int gpio_input_wait(gpio_input_t *g, edge_t *edge, int timeout_ms) {
     struct pollfd descriptor = {.fd = g->fd, .events = POLLIN};
     int ready = poll(&descriptor, 1, timeout_ms);
     if (ready <= 0) return ready;
     struct gpioevent_data event;
-    return read(g->fd, &event, sizeof(event)) == (ssize_t)sizeof(event) ? 1 : -1;
+    if (read(g->fd, &event, sizeof(event)) != (ssize_t)sizeof(event)) return -1;
+    edge->timestamp_ns = event.timestamp;
+    edge->active = event.id == GPIOEVENT_EVENT_FALLING_EDGE;
+    return 1;
 }
 /* Release the receiver event handle. */
 void gpio_input_close(gpio_input_t *g) { if (g->fd >= 0) close(g->fd); g->fd = -1; }
